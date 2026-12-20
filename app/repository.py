@@ -1,0 +1,28 @@
+"""Capa de datos: lo único que habla con la base."""
+
+from collections.abc import Sequence
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.models import Task
+
+
+class TaskRepository:
+    def __init__(self, session: Session) -> None:
+        self.session = session
+
+    def list(self) -> Sequence[Task]:
+        return self.session.scalars(select(Task).order_by(Task.id)).all()
+
+    def get(self, task_id: int) -> Task | None:
+        return self.session.get(Task, task_id)
+
+    def save(self, task: Task) -> Task:
+        self.session.add(task)
+        self.session.commit()
+        return task
+
+    def delete(self, task: Task) -> None:
+        self.session.delete(task)
+        self.session.commit()
