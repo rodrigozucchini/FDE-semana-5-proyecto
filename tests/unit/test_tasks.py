@@ -4,13 +4,13 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
-from app.database import Base, get_session
+from app.core.database import Base, get_session
 from app.main import app
 
 
 @pytest.fixture
 def client():
-    # Base en memoria: los tests no tocan app.db
+    # SQLite en memoria: rápido, sin Docker. Los de Postgres están en tests/integration
     engine = create_engine(
         "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
     )

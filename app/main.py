@@ -1,20 +1,11 @@
-from contextlib import asynccontextmanager
-
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from app.database import Base, engine
-from app.router import router
-from app.service import TaskNotFoundError
+from app.routers.tasks import router
+from app.services.tasks import TaskNotFoundError
 
-
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    Base.metadata.create_all(engine)
-    yield
-
-
-app = FastAPI(title="API de tareas", lifespan=lifespan)
+# Las tablas las crean las migraciones: uv run alembic upgrade head
+app = FastAPI(title="API de tareas")
 app.include_router(router)
 
 

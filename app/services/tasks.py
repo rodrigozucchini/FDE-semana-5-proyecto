@@ -2,9 +2,9 @@
 
 from collections.abc import Sequence
 
-from app.models import Task
-from app.repository import TaskRepository
-from app.schemas import TaskCreate, TaskUpdate
+from app.models.task import Task
+from app.repositories.tasks import TaskRepository
+from app.schemas.task import TaskCreate, TaskUpdate
 
 
 class TaskNotFoundError(Exception):

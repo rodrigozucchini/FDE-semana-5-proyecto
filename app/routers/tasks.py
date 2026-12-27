@@ -5,10 +5,10 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
-from app.database import get_session
-from app.repository import TaskRepository
-from app.schemas import TaskCreate, TaskRead, TaskUpdate
-from app.service import TaskService
+from app.core.database import get_session
+from app.repositories.tasks import TaskRepository
+from app.schemas.task import TaskCreate, TaskRead, TaskUpdate
+from app.services.tasks import TaskService
 
 router = APIRouter(prefix="/tasks", tags=["tasks"])
 
