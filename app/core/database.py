@@ -1,9 +1,13 @@
+import os
 from collections.abc import Iterator
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
-engine = create_engine("sqlite:///app.db", connect_args={"check_same_thread": False})
+# Ejemplo Postgres: postgresql+psycopg://usuario:clave@localhost:5432/mi_db
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///app.db")
+
+engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(bind=engine)
 
 
